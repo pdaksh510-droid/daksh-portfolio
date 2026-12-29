@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: #cfdaeb;
+  --color-blush: #dfe7f3;
+  --color-petal: #ffc7c7;
+  --color-neutral-grey: #6b7b94;
+  --color-ink: #0a1120;
+  --color-ink-muted: #1e293b;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", "Manrope", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #cfdaeb;
+    color: #0a1120;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #cfdaeb;
+    color: #0a1120;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  /* Subtle cotton-paper editorial grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background-color: #ffc7c7;
+    color: #222222;
+  }
+}
+
+/* High-contrast bold gradients on Light Navy Blue canvas */
+.gradient-text-cool {
+  background: linear-gradient(
+    115deg,
+    #071021 0%,
+    #142b52 46%,
+    #6d3448 82%,
+    #9f4259 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gradient-text-aurora {
+  background: linear-gradient(115deg, #0b1a36 0%, #243b6b 55%, #8a3a52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.btn-gradient-cool {
+  background: linear-gradient(120deg, #ffc7c7 0%, #ffe2e2 55%, #ffc7c7 100%);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  color: #222222;
+  border: 1px solid #aaaaaa;
+  box-shadow: 0 12px 28px -12px rgba(170, 170, 170, 0.55),
+    0 4px 16px -6px rgba(255, 199, 199, 0.8);
+  transition: background-position 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gradient-cool:hover {
+  background-position: 100% 50%;
+  border-color: #222222;
+  box-shadow: 0 16px 34px -12px rgba(170, 170, 170, 0.65),
+    0 6px 22px -6px rgba(255, 199, 199, 0.95);
+  transform: translateY(-2px);
+}
+
+.gradient-line-cool {
+  background: linear-gradient(90deg, #ffc7c7 0%, #aaaaaa 60%, #ffe2e2 100%);
+}
+
+.gradient-border-hover {
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gradient-border-hover:hover {
+  box-shadow: 0 22px 48px -22px rgba(170, 170, 170, 0.6),
+    0 10px 30px -12px rgba(255, 199, 199, 0.65);
+}
+
+/* Editorial hairlines */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(170, 170, 170, 0.6) 0%,
+    rgba(255, 199, 199, 0.7) 50%,
+    rgba(255, 226, 226, 0.1) 100%
+  );
+}
+
+.editorial-rule-full {
+  height: 1px;
+  background-color: rgba(170, 170, 170, 0.4);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Refined portrait treatment: warm natural clarity suited for light blush/alabaster canvas */
+.portrait-editorial {
+  filter: contrast(1.03) saturate(0.95) brightness(1.01);
+  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-editorial:hover,
+.group:hover .portrait-editorial {
+  filter: contrast(1.05) saturate(1.08) brightness(1.03);
+}
+
+/* Subtle blush/grey underline link animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #ffc7c7, #aaaaaa);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Ambient Blush Aurora Drift Keyframes */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-4%, 5%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes auroraDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+.aurora-orb-1 {
+  animation: auroraDrift 16s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  animation: auroraDriftAlt 20s ease-in-out infinite;
+}
+
+/* Pure CSS 3D Orbiting Ring Animations */
+@keyframes orbitSpin1 {
+  0% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpin2 {
+  0% {
+    transform: rotateX(56deg) rotateY(42deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(56deg) rotateY(42deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orbitSpin3 {
+  0% {
+    transform: rotateX(78deg) rotateY(15deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(78deg) rotateY(15deg) rotateZ(360deg);
+  }
+}
+
+.orbit-ring-1 {
+  animation: orbitSpin1 18s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.orbit-ring-2 {
+  animation: orbitSpin2 24s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.orbit-ring-3 {
+  animation: orbitSpin3 30s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* Minimal custom scrollbar in exact palette */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #c2d0e6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1d355e, #6b7b94);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aaaaaa;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
