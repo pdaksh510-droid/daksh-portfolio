@@ -109,15 +109,7 @@ export function BeyondCode() {
         </div>
 
         {/* Minimal Editorial Footnote */}
-        <Reveal delay={0.2} className="mt-12 text-[12px] text-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-          <p>
-            No fabricated imagery — these frames are ready for authentic training photos whenever
-            added to{' '}
-            <code className="font-mono text-[11px] text-[#0A1120] bg-[#FFE2E2] px-1.5 py-0.5">
-              src/data/achievements.ts
-            </code>
-            .
-          </p>
+        <Reveal delay={0.2} className="mt-12 text-[12px] text-[#1E293B] flex flex-wrap items-center justify-end gap-4">
           <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#0A1120]">
             Focus · Patience · Consistency
           </span>

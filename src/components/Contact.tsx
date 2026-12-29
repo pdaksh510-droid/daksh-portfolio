@@ -104,7 +104,7 @@ export function Contact() {
     window.location.href = `mailto:${PERSONAL.contact.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
     setStatus('mailto_ready');
     setFeedback(
-      'Your email client has been opened with this message pre-filled. To enable direct in-page delivery, set VITE_CONTACT_ENDPOINT in your .env file (or contact.formEndpoint in src/data/personal.ts).',
+      'Your email client has been opened with this message pre-filled. You can also reach out directly at pdaksh510@gmail.com.',
     );
   };
 

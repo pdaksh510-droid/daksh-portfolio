@@ -327,11 +327,7 @@ export function Projects() {
             <div className="lg:col-span-6">
               <p className="text-[15px] leading-relaxed text-[#1E293B] max-w-[58ch]">
                 {PROJECTS_EMPTY_STATE.description} Future Artificial Intelligence and Data Science
-                experiments will be added directly through{' '}
-                <code className="font-mono text-[12px] text-[#0A1120] bg-[#FFE2E2] px-1.5 py-0.5">
-                  src/data/projects.ts
-                </code>
-                .
+                experiments will appear here as they come to life.
               </p>
             </div>
             <div className="lg:col-span-2 lg:text-right">

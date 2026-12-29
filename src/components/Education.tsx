@@ -76,20 +76,6 @@ export function Education() {
             </Reveal>
           ))}
         </div>
-
-        {/* Authenticity Note */}
-        <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#1E293B]">
-          <p>
-            Academic record kept strictly accurate and editable via{' '}
-            <code className="font-mono text-[11px] text-[#0A1120] bg-[#FFE2E2] px-1.5 py-0.5">
-              src/data/personal.ts
-            </code>
-            .
-          </p>
-          <p className="uppercase tracking-[0.2em] text-[10px]">
-            Verified Academic Figures Only
-          </p>
-        </Reveal>
       </div>
     </section>
   );

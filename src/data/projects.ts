@@ -152,11 +152,4 @@ export const PRACTICE_REPOS: PracticeRepo[] = [
     year: '2026',
     focus: 'Programming Practice',
   },
-  {
-    name: 'daksh-htmk',
-    description: 'Early HTML markup sandbox created while learning web fundamentals.',
-    url: 'https://github.com/pdaksh510-droid/daksh-htmk',
-    year: '2025',
-    focus: 'Web Fundamentals',
-  },
 ];
