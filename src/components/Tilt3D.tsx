@@ -106,7 +106,7 @@ export function Tilt3D({
 }
 
 /**
- * Pure CSS 3D orbiting blush & grey rings floating behind the hero portrait.
+ * Pure CSS 3D orbiting navy & petal-rose rings floating prominently behind the hero portrait.
  */
 export function Orbit3D({ className = '' }: { className?: string }) {
   const prefersReducedMotion = useReducedMotion();
@@ -118,35 +118,35 @@ export function Orbit3D({ className = '' }: { className?: string }) {
       style={{ perspective: '1000px' }}
     >
       <div className="relative w-full h-full" style={{ transformStyle: 'preserve-3d' }}>
-        {/* Ring 1 — Petal Pink #FFC7C7 */}
+        {/* Ring 1 — Vivid Rose-Petal Accent */}
         <div
-          className={`absolute inset-0 rounded-full border-2 border-[#FFC7C7]/85 shadow-[0_0_32px_rgba(255,199,199,0.5)] ${
+          className={`absolute inset-0 rounded-full border-[2.5px] border-[#E07A90]/75 shadow-[0_0_32px_rgba(224,122,144,0.45)] ${
             prefersReducedMotion ? '' : 'orbit-ring-1'
           }`}
         >
-          <span className="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#FFC7C7] border border-[#AAAAAA]/60 shadow-[0_0_16px_rgba(255,199,199,0.95)]" />
+          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#E07A90] border-2 border-[#FFFFFF] shadow-[0_0_20px_rgba(224,122,144,0.95)]" />
         </div>
 
-        {/* Ring 2 — Neutral Grey #AAAAAA */}
+        {/* Ring 2 — Deep Royal Navy */}
         <div
-          className={`absolute inset-6 rounded-full border border-[#AAAAAA]/75 shadow-[0_0_24px_rgba(170,170,170,0.28)] ${
+          className={`absolute inset-6 rounded-full border-2 border-[#1B3A70]/65 shadow-[0_0_26px_rgba(27,58,112,0.32)] ${
             prefersReducedMotion ? '' : 'orbit-ring-2'
           }`}
         >
-          <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#AAAAAA] shadow-[0_0_12px_rgba(170,170,170,0.75)]" />
+          <span className="absolute top-1/2 -right-2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#1B3A70] border-2 border-[#FFFFFF] shadow-[0_0_16px_rgba(27,58,112,0.85)]" />
         </div>
 
-        {/* Ring 3 — Blush #FFE2E2 */}
+        {/* Ring 3 — Frosted Steel Blue */}
         <div
-          className={`absolute inset-12 rounded-full border-2 border-[#FFE2E2] shadow-[0_0_28px_rgba(255,226,226,0.75)] ${
+          className={`absolute inset-12 rounded-full border-[2px] border-[#4A74B8]/65 shadow-[0_0_28px_rgba(74,116,184,0.38)] ${
             prefersReducedMotion ? '' : 'orbit-ring-3'
           }`}
         >
-          <span className="absolute -bottom-1.5 left-1/3 w-3 h-3 rounded-full bg-[#FFE2E2] border border-[#FFC7C7] shadow-[0_0_12px_rgba(255,199,199,0.8)]" />
+          <span className="absolute -bottom-2 left-1/3 w-3.5 h-3.5 rounded-full bg-[#FFC7C7] border-2 border-[#1B3A70]/70 shadow-[0_0_16px_rgba(255,160,180,0.9)]" />
         </div>
 
-        {/* Core soft blush bloom */}
-        <div className="absolute inset-16 rounded-full bg-[radial-gradient(circle,rgba(255,199,199,0.45),rgba(255,226,226,0.35)_45%,transparent_72%)] blur-2xl" />
+        {/* Core soft atmospheric bloom */}
+        <div className="absolute inset-14 rounded-full bg-[radial-gradient(circle,rgba(255,166,184,0.45),rgba(107,150,222,0.38)_48%,transparent_74%)] blur-2xl" />
       </div>
     </div>
   );

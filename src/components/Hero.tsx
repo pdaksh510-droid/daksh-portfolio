@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { PERSONAL } from '../data/personal';
 import { EDITORIAL_EASE } from './Reveal';
+import { NeuralCanvas } from './NeuralCanvas';
 import { Orbit3D, Tilt3D } from './Tilt3D';
 
 export function Hero() {
@@ -24,31 +25,40 @@ export function Hero() {
       aria-label="Introduction"
       className="relative min-h-[100svh] bg-[#CFDAEB] flex flex-col justify-between pt-28 md:pt-32 pb-10 overflow-x-clip overflow-y-clip"
     >
-      {/* Soft Blush & Petal Ambient Aurora Orbs */}
+      {/* Vivid Atmospheric Aurora Mesh Orbs (light navy + royal sky + petal rose) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -top-24 -right-24 w-[58vw] max-w-[780px] h-[58vw] max-h-[780px] rounded-full bg-[radial-gradient(circle,rgba(130,162,212,0.55),rgba(255,226,226,0.45)_44%,transparent_72%)] blur-3xl ${
+        className={`pointer-events-none absolute -top-28 -right-24 w-[62vw] max-w-[880px] h-[62vw] max-h-[880px] rounded-full bg-[radial-gradient(circle,rgba(255,154,178,0.62)_0%,rgba(107,148,224,0.5)_42%,transparent_72%)] blur-3xl ${
           prefersReducedMotion ? '' : 'aurora-orb-1'
         }`}
       />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-0 -left-32 w-[48vw] max-w-[660px] h-[48vw] max-h-[660px] rounded-full bg-[radial-gradient(circle,rgba(154,182,224,0.55),rgba(255,199,199,0.35)_48%,transparent_72%)] blur-3xl ${
+        className={`pointer-events-none absolute -bottom-24 -left-28 w-[56vw] max-w-[760px] h-[56vw] max-h-[760px] rounded-full bg-[radial-gradient(circle,rgba(78,125,204,0.56)_0%,rgba(255,186,202,0.42)_46%,transparent_74%)] blur-3xl ${
           prefersReducedMotion ? '' : 'aurora-orb-2'
         }`}
       />
-
-      {/* Subtle neutral-grey architectural grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.18]"
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[50vw] max-w-[680px] h-[42vw] max-h-[520px] rounded-full bg-[radial-gradient(circle,rgba(196,165,232,0.34)_0%,transparent_70%)] blur-3xl"
+      />
+
+      {/* Crisp visible architectural grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(170,170,170,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(170,170,170,0.45) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%)',
+            'linear-gradient(to right, rgba(20,43,82,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,43,82,0.11) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+          maskImage: 'radial-gradient(ellipse 88% 82% at 50% 45%, #000 40%, transparent 100%)',
         }}
       />
+
+      {/* Interactive AI/Data Science Constellation Network */}
+      <div className="pointer-events-none absolute inset-0 z-[1]">
+        <NeuralCanvas />
+      </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-14 flex-1 flex flex-col justify-center">
         {/* Top Metadata Strip */}
@@ -83,17 +93,17 @@ export function Hero() {
             style={prefersReducedMotion ? undefined : { y: titleY }}
             className="lg:col-span-7 xl:col-span-7 flex flex-col"
           >
-            <div className="overflow-hidden pb-1">
+            <div className="overflow-hidden pb-6 -mb-5">
               <motion.h1
                 initial={prefersReducedMotion ? false : { y: '100%' }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
-                className="font-editorial font-bold uppercase leading-[0.86] tracking-[-0.03em] select-none"
+                className="font-editorial font-bold uppercase tracking-[-0.025em] select-none"
               >
-                <span className="block text-[clamp(3.6rem,9.2vw,8.4rem)] text-[#0A1120]">
+                <span className="block text-[clamp(3.6rem,9.2vw,8.4rem)] leading-[0.9] text-[#0A1120]">
                   DAKSH
                 </span>
-                <span className="block text-[clamp(2.9rem,7.8vw,6.9rem)] gradient-text-cool">
+                <span className="block text-[clamp(2.9rem,7.8vw,6.9rem)] leading-[1.12] pb-[0.16em] gradient-text-cool">
                   PRAJAPATI
                 </span>
               </motion.h1>

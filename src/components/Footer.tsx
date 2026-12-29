@@ -11,7 +11,7 @@ export function Footer() {
           <div className="lg:col-span-7">
             <a
               href="#home"
-              className="font-editorial text-[clamp(2.8rem,6.8vw,6.2rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] gradient-text-cool inline-block hover:opacity-85 transition-opacity"
+              className="font-editorial text-[clamp(2.8rem,6.8vw,6.2rem)] font-bold uppercase leading-[1.12] pb-[0.16em] tracking-[-0.03em] gradient-text-cool inline-block hover:opacity-85 transition-opacity"
             >
               {PERSONAL.brandWordmark}
             </a>

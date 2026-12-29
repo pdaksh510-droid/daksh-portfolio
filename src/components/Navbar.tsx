@@ -77,7 +77,7 @@ export function Navbar() {
               handleNavClick('home');
             }}
             aria-label={`${PERSONAL.fullName} — Back to top`}
-            className="font-editorial text-[19px] sm:text-[22px] xl:text-[25px] font-semibold tracking-[0.06em] uppercase text-[#0A1120] leading-none whitespace-nowrap hover:opacity-75 transition-opacity focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#0A1120] focus-visible:outline-offset-4"
+            className="font-editorial text-[19px] sm:text-[22px] xl:text-[25px] font-semibold tracking-[0.06em] uppercase text-[#0A1120] leading-[1.2] pb-[0.08em] whitespace-nowrap hover:opacity-75 transition-opacity focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#0A1120] focus-visible:outline-offset-4"
           >
             {PERSONAL.brandWordmark}
           </a>
